@@ -45,6 +45,9 @@ export function OptimizationProgress({ history }: OptimizationProgressProps) {
         (sum, c) => sum + (c.fitness?.zoneViolation || 0),
         0
       ) / h.paretoFront.length,
+    avgWorkingDays:
+      h.paretoFront.reduce((sum, c) => sum + (c.fitness?.workingDays || 0), 0) /
+      h.paretoFront.length,
   }));
 
   return (
@@ -98,6 +101,13 @@ export function OptimizationProgress({ history }: OptimizationProgressProps) {
             dataKey="avgZoneViolation"
             stroke="#f39c12"
             name="Zone Violation"
+            isAnimationActive={false}
+          />
+          <Line
+            type="monotone"
+            dataKey="avgWorkingDays"
+            stroke="#9b59b6"
+            name="Working Days"
             isAnimationActive={false}
           />
         </LineChart>

@@ -32,8 +32,15 @@ export function ParetoFrontGrid({
       : best
   );
 
+  const bestWorkingDays = filteredFront.reduce((best, current) =>
+    current.fitness!.workingDays < best.fitness!.workingDays ? current : best
+  );
+
   const remaining = filteredFront.filter(
-    (s) => s !== bestWeekdayConsistency && s !== bestSpacingVariance
+    (s) =>
+      s !== bestWeekdayConsistency &&
+      s !== bestSpacingVariance &&
+      s !== bestWorkingDays
   );
 
   const sortedRemaining = remaining
@@ -53,18 +60,28 @@ export function ParetoFrontGrid({
   const displayedSolutions = [
     bestWeekdayConsistency,
     bestSpacingVariance,
+    bestWorkingDays,
     ...sortedRemaining,
   ].filter((s, idx, arr) => arr.indexOf(s) === idx);
 
   const getBestMetric = (solution: Chromosome) => {
-    if (
-      solution === bestWeekdayConsistency &&
-      solution === bestSpacingVariance
-    ) {
-      return "both";
+    const isBestWeekday = solution === bestWeekdayConsistency;
+    const isBestSpacing = solution === bestSpacingVariance;
+    const isBestWorkingDays = solution === bestWorkingDays;
+
+    const count = [isBestWeekday, isBestSpacing, isBestWorkingDays].filter(
+      Boolean
+    ).length;
+
+    if (count === 3) return "all";
+    if (count === 2) {
+      if (isBestWeekday && isBestSpacing) return "weekday-spacing";
+      if (isBestWeekday && isBestWorkingDays) return "weekday-working";
+      if (isBestSpacing && isBestWorkingDays) return "spacing-working";
     }
-    if (solution === bestWeekdayConsistency) return "weekday";
-    if (solution === bestSpacingVariance) return "spacing";
+    if (isBestWeekday) return "weekday";
+    if (isBestSpacing) return "spacing";
+    if (isBestWorkingDays) return "working";
     return null;
   };
 
@@ -87,13 +104,31 @@ export function ParetoFrontGrid({
         <Table.Td>
           <Text>
             {solution.fitness!.spacingVariance.toFixed(2)}{" "}
-            {(bestMetric === "spacing" || bestMetric === "both") && "👍"}
+            {(bestMetric === "spacing" ||
+              bestMetric === "weekday-spacing" ||
+              bestMetric === "spacing-working" ||
+              bestMetric === "all") &&
+              "👍"}
           </Text>
         </Table.Td>
         <Table.Td>
           <Text>
             {solution.fitness!.weekdayConsistency.toFixed(0)}{" "}
-            {(bestMetric === "weekday" || bestMetric === "both") && "👍"}
+            {(bestMetric === "weekday" ||
+              bestMetric === "weekday-spacing" ||
+              bestMetric === "weekday-working" ||
+              bestMetric === "all") &&
+              "👍"}
+          </Text>
+        </Table.Td>
+        <Table.Td>
+          <Text>
+            {solution.fitness!.workingDays}{" "}
+            {(bestMetric === "working" ||
+              bestMetric === "weekday-working" ||
+              bestMetric === "spacing-working" ||
+              bestMetric === "all") &&
+              "👍"}
           </Text>
         </Table.Td>
         <Table.Td>
@@ -130,6 +165,7 @@ export function ParetoFrontGrid({
           Weekday Consistency = น้อยแปลว่า จำนวนวันในสัปดาห์ (จันทร์, อังคาร)
           ของการไป Shop สม่ำเสมอ
         </div>
+        <div>Working Days = น้อยแปลว่า จำนวนวันที่ต้องทำงานในเดือนน้อยกว่า</div>
       </Text>
 
       <ScrollArea>
@@ -139,6 +175,7 @@ export function ParetoFrontGrid({
               <Table.Th>Solution</Table.Th>
               <Table.Th>Spacing Variance</Table.Th>
               <Table.Th>Weekday Consistency</Table.Th>
+              <Table.Th>Working Days</Table.Th>
               <Table.Th>Action</Table.Th>
             </Table.Tr>
           </Table.Thead>

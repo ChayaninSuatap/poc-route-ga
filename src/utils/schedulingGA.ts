@@ -24,6 +24,7 @@ export interface FitnessValues {
   spacingVariance: number;
   weekdayConsistency: number;
   zoneViolation: number;
+  workingDays: number;
 }
 
 export interface GAConfig {
@@ -243,6 +244,7 @@ export class SchedulingNSGA2 {
     const shopVisits: Map<string, number[]> = new Map();
     const dailyZones: Map<number, Set<string>> = new Map();
     const dailyShopsByZone: Map<number, Map<string, string[]>> = new Map();
+    const workingDaysSet = new Set<number>();
 
     let isBroken = false;
 
@@ -259,6 +261,7 @@ export class SchedulingNSGA2 {
           isBroken = true;
         }
         visitDays.add(day);
+        workingDaysSet.add(day);
 
         if (!dailyZones.has(day)) {
           dailyZones.set(day, new Set());
@@ -344,18 +347,21 @@ export class SchedulingNSGA2 {
       totalWeekdayVariation += shopWeekdays.size - 1;
     }
 
-    totalWeekdayVariation += allWeekdays.size;
+    totalWeekdayVariation += allWeekdays.size * 5;
 
     if (isBroken) {
       zoneViolation += 10;
       timeViolation += 10;
     }
 
+    const workingDays = workingDaysSet.size;
+
     return {
       timeViolation,
       spacingVariance: totalSpacingVariance,
       weekdayConsistency: totalWeekdayVariation,
       zoneViolation,
+      workingDays,
     };
   }
 
@@ -365,12 +371,14 @@ export class SchedulingNSGA2 {
       a.spacingVariance,
       a.weekdayConsistency,
       a.zoneViolation,
+      a.workingDays,
     ];
     const bValues = [
       b.timeViolation,
       b.spacingVariance,
       b.weekdayConsistency,
       b.zoneViolation,
+      b.workingDays,
     ];
 
     let betterInOne = false;
@@ -446,6 +454,7 @@ export class SchedulingNSGA2 {
       "spacingVariance",
       "weekdayConsistency",
       "zoneViolation",
+      "workingDays",
     ] as const;
 
     for (const obj of objectives) {

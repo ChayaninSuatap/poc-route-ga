@@ -181,16 +181,26 @@ const getShopColor = (shopId: string) => {
 
 export const getZoneColor = (zone: string) => {
   const colors = [
-    "#FF6B6B",
-    "#4ECDC4",
-    "#45B7D1",
-    "#FFA07A",
-    "#98D8C8",
-    "#F7DC6F",
-    "#BB8FCE",
-    "#85C1E2",
-    "#F8B739",
-    "#52B788",
+    "#E63946",
+    "#10B981",
+    "#3B82F6",
+    "#F59E0B",
+    "#8B5CF6",
+    "#06FFA5",
+    "#F43F5E",
+    "#14B8A6",
+    "#EF4444",
+    "#22C55E",
+    "#0EA5E9",
+    "#FACC15",
+    "#D946EF",
+    "#EC4899",
+    "#6366F1",
+    "#84CC16",
+    "#F97316",
+    "#A855F7",
+    "#4361EE",
+    "#FF0080",
   ];
 
   const hash = zone.split("").reduce((acc, char) => {

@@ -71,7 +71,6 @@ export function SchedulingConfig({
               onShopVisitTimeChange(typeof value === "number" ? value : null)
             }
             min={0.1}
-            max={5}
             step={0.25}
             disabled={isRunning}
           />
@@ -91,7 +90,6 @@ export function SchedulingConfig({
             onChange={(value) =>
               onPopulationSizeChange(typeof value === "number" ? value : null)
             }
-            max={500}
             disabled={isRunning}
           />
         </Grid.Col>
@@ -102,7 +100,6 @@ export function SchedulingConfig({
             onChange={(value) =>
               onGenerationsChange(typeof value === "number" ? value : null)
             }
-            max={500}
             disabled={isRunning}
           />
         </Grid.Col>

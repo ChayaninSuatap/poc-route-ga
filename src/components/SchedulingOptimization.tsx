@@ -39,7 +39,7 @@ export function SchedulingOptimization({
   const [shopVisitTime, setShopVisitTime] = useState<number | null>(0.25);
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [populationSize, setPopulationSize] = useState<number | null>(100);
-  const [generations, setGenerations] = useState<number | null>(200);
+  const [generations, setGenerations] = useState<number | null>(500);
   const [mutationRate, setMutationRate] = useState<number | null>(0.1);
   const [asyncMode, setAsyncMode] = useState<boolean>(false);
 
